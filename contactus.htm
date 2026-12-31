@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GridWatch | Contact Us</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            min-height: 100vh;
+            align-items: center;
+            justify-content: center;
+            background-color: #f1f5f9;
+            color: #0f172a;
+            padding: 24px;
+        }
+
+        .userinputform {
+            background-color: #ffffff;
+            padding: 32px;
+            width: 100%;
+            max-width: 480px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .userinputform h3 {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: #0f172a;
+            text-transform: capitalize;
+            margin-bottom: 20px;
+        }
+
+        .userinputform h3::before {
+            content: "";
+            display: block;
+            width: 28px;
+            height: 4px;
+            background-color: #f59e0b;
+            border-radius: 2px;
+            margin-bottom: 12px;
+        }
+
+        .userinputform label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #334155;
+            text-transform: capitalize;
+            margin-bottom: 6px;
+        }
+
+        .userinputform input,
+        .userinputform textarea {
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            color: #0f172a;
+            background-color: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 12px 14px;
+            margin-bottom: 18px;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+        }
+
+        .userinputform textarea {
+            resize: vertical;
+            min-height: 130px;
+            line-height: 1.5;
+        }
+
+        .userinputform input:focus,
+        .userinputform textarea:focus {
+            outline: none;
+            background-color: #ffffff;
+            border-color: #f59e0b;
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
+        }
+
+        .userinputform button {
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            background-color: #f59e0b;
+            color: #0f172a;
+            border: none;
+            border-radius: 8px;
+            padding: 13px 20px;
+            cursor: pointer;
+            transition: background-color 0.15s ease, transform 0.1s ease;
+        }
+
+        .userinputform button:hover {
+            background-color: #d97706;
+        }
+
+        .userinputform button:active {
+            transform: scale(0.99);
+        }
+        .homeicon{
+            position:fixed; 
+            top:20px;
+            left:20px;
+        }
+        .homeicon:hover{
+            transform:scale(1.1);
+           
+           
+        }
+    </style>
+</head>
+<body>
+    <a href="/index.html">
+        <img src="/assets/house.png" width="20" height="20" class="homeicon">
+    </a>
+    <form action="/submit" method="post" class="userinputform">
+
+        <h3>contact us</h3>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" placeholder="your email" required>
+
+        <label for="text">message:</label>
+        <textarea 
+            id="text"
+            name="message"
+            placeholder="Type your thoughts here..."
+            rows="6"
+            required></textarea>
+
+        <button type="submit">Send Message</button>
+
+    </form>
+</body>
+</html>

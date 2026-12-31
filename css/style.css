@@ -1,0 +1,21 @@
+:root{
+    --bgComponents:#0F172A;
+    --btnscolor:#F59E0B;
+    --background-color:#F8FAFC;
+    --bgcolor-cards:#FFFFFF;
+    --textmain:#0F172A;
+    --textsecondary:#64748B;
+    --statreported:#3B82F6;
+    --statactiveoutage:#EF4444;
+    --statcolorinprogress:#F59E0B;
+    --statresolved:#22C55E;
+    --navtext:#CBD5E1;
+    --navborder:#1E293B;
+    --btnborder:#445972;
+    --bordercolor:#E2E8F0;
+
+}
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+}

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Reports</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background-color: #f3f4f6; font-family: Arial, Helvetica, sans-serif; color: #111827; }
+        .header {
+            padding: 20px 30px;
+            background-color: #ffffff;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .new-btn {
+            background-color: #f59e0b;
+            color: #111827;
+            font-weight: bold;
+            text-decoration: none;
+            padding: 9px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        .main { max-width: 900px; margin: 30px auto; padding: 0 20px; display: flex; flex-direction: column; gap: 16px; }
+        .report-card {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .report-info h4 { font-size: 16px; margin-bottom: 6px; }
+        .report-info p { font-size: 13px; color: #6b7280; }
+        .badge { padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; }
+        .red { background-color: #fee2e2; color: #b91c1c; }
+        .amber { background-color: #fef3c7; color: #b45309; }
+        .green { background-color: #dcfce7; color: #15803d; }
+    </style>
+</head>
+<body>
+    <div id="sidebar-container"></div>
+    <header class="header">
+        <nav><h3>My reports</h3></nav>
+        <a href="report.html" class="new-btn">+ Report outage</a>
+    </header>
+
+    <main class="main">
+        <div class="report-card">
+            <div class="report-info">
+                <h4>Power outage - Transformer spark</h4>
+                <p>Mexico Square, Lideta &bull; Today, 2:15 PM</p>
+            </div>
+            <span class="badge red">Active</span>
+        </div>
+
+        <div class="report-card">
+            <div class="report-info">
+                <h4>Low voltage flickering</h4>
+                <p>Bole Medhanialem &bull; Yesterday, 8:40 PM</p>
+            </div>
+            <span class="badge amber">Technician assigned</span>
+        </div>
+
+        <div class="report-card">
+            <div class="report-info">
+                <h4>Complete blackout on street</h4>
+                <p>Kazanchis &bull; Dec 24, 11:00 AM</p>
+            </div>
+            <span class="badge green">Repair complete</span>
+        </div>
+    </main>
+    <script src="../js/components.js">
+    </script>
+</body>
+</html>

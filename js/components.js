@@ -6,3 +6,6 @@ async function loadComponent(containerId, filePath) {
 }
 
 loadComponent("navbar-container", "../components/navbar.html");
+
+
+
