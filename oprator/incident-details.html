@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Incident details</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/resident.css"> 
+    
+</head>
+<body data-role="operator">
+    <aside id="sidebar-container"></aside>
+
+    <div class="page-content">
+        <header class="header">
+            <h3>Incident details</h3>
+            <span class="bell">Notifications</span>
+        </header>
+
+        <main class="main">
+            <div class="layout">
+
+                <div class="left-col">
+                    <div class="card">
+                        <p class="breadcrumb">Incidents / INC-003</p>
+
+                        <div class="title-row">
+                            <div class="title-left">
+                                <h1>INC-003, Yeka</h1>
+                                <span class="badge blue">New</span>
+                                <span class="badge red">High</span>
+                            </div>
+
+                            <div class="title-buttons">
+                                <button class="white-btn" type="button">Change status</button>
+                                <button class="orange-btn" type="button">Assign technician</button>
+                            </div>
+                        </div>
+
+                        <h2>Incident information</h2>
+
+                        <p class="summary">
+                            Residents across Woreda 09 report a full power cut that started yesterday evening.
+                            Reports were grouped automatically because they came from nearby locations within 20 minutes.
+                        </p>
+
+                        <div class="info-grid">
+                            <div>
+                                <small>Location</small>
+                                <strong>Yeka, Woreda 09</strong>
+                            </div>
+                            <div>
+                                <small>Created</small>
+                                <strong>Yesterday, 21:30</strong>
+                            </div>
+                            <div>
+                                <small>Grouped reports</small>
+                                <strong>6</strong>
+                            </div>
+                            <div>
+                                <small>Estimated affected area</small>
+                                <strong>About 1.5 km radius</strong>
+                            </div>
+                            <div>
+                                <small>Priority</small>
+                                <strong>High</strong>
+                            </div>
+                            <div>
+                                <small>Technician</small>
+                                <strong>Unassigned</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="table-head">
+                            <h2>other reports (6)</h2>
+                            <a href="reports.html">View all</a>
+                        </div>
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Report</th>
+                                    <th>Type</th>
+                                    <th>Submitted</th>
+                                    <th>Resident</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>RPT-1043</td>
+                                    <td>Power outage</td>
+                                    <td>Yesterday, 21:10</td>
+                                    <td>Hanna T.</td>
+                                </tr>
+                                <tr>
+                                    <td>RPT-1039</td>
+                                    <td>Power outage</td>
+                                    <td>Yesterday, 21:14</td>
+                                    <td>Selam A.</td>
+                                </tr>
+                                <tr>
+                                    <td>RPT-1038</td>
+                                    <td>Power outage</td>
+                                    <td>Yesterday, 21:22</td>
+                                    <td>Abebe G.</td>
+                                </tr>
+                                <tr>
+                                    <td>RPT-1037</td>
+                                    <td>Voltage problem</td>
+                                    <td>Yesterday, 21:30</td>
+                                    <td>Liya D.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="card">
+                        <h2>Repair history</h2>
+                        <div class="repair-empty">
+                            <strong>No repair updates yet</strong>
+                            Updates appear here once a technician is assigned and starts work.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="right-col">
+                    <div class="card">
+                        <h2>Location</h2>
+                        <div class="map-box">
+                            <div class="map-circle">
+                                <div class="map-dot"></div>
+                            </div>
+                        </div>
+                        <p class="location-text">Yeka, Woreda 09</p>
+                    </div>
+
+                    <div class="card">
+                        <h2>Assign technician</h2>
+                        <p class="summary">Choose who investigates this incident.</p>
+
+                        <form>
+                            <label for="tech">Technician</label>
+                            <select id="tech">
+                                <option>Yonas K. (available, 1 active)</option>
+                                <option>Dawit M. (available)</option>
+                                <option>Sara B. (1 active)</option>
+                            </select>
+
+                            <label for="priority">Priority</label>
+                            <select id="priority">
+                                <option>High</option>
+                                <option>Medium</option>
+                                <option>Low</option>
+                            </select>
+
+                            <label for="note">Note to technician</label>
+                            <textarea id="note" placeholder="Optional instructions"></textarea>
+
+                            <button type="button" class="orange-btn full-btn">Assign and notify</button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/components.js"></script>
+</body>
+</html>

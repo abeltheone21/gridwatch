@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repair update</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/technician.css"> 
+   
+</head>
+<body data-role="technician">
+    <aside id="sidebar-container"></aside>
+
+    <div class="page-content">
+        <header class="header">
+            <h3>Repair update</h3>
+        </header>
+
+        <main class="main">
+            <div class="update-layout">
+                <div class="form-card">
+                    <p class="breadcrumb">Incidents / INC-002</p>
+                    <h1>INC-002, Kirkos</h1>
+
+                    <form>
+                        <div class="form-group">
+                            <label for="problemType">Problem type</label>
+                            <input type="text" id="problemType" value="In progress">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cause">Cause of problem</label>
+                            <div class="location-row">
+                                <input type="text" id="cause" value="Damaged line">
+                                <button type="button">Use my location</button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="description">Description</label>
+                            <textarea id="description" rows="5" placeholder="What did you find and fix?"></textarea>
+                        </div>
+
+                        <div class="button-row">
+                            <button type="submit">Save updates</button>
+                            <button type="button">Mark as resolved</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="progress-card">
+                    <h2>Progress</h2>
+                    <ul class="progress-list">
+                        <li><strong>Reported</strong>Action needed</li>
+                        <li><strong>Assigned</strong>You are assigned</li>
+                        <li><strong>In progress</strong>Working on it</li>
+                        <li><strong>Resolved</strong>Not yet</li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/components.js"></script>
+</body>
+</html>

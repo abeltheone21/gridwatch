@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports management</title>
+   <link rel="stylesheet" href="../css/style.css">
+   <link rel="stylesheet" href="../css/components.css">
+   <link rel="stylesheet" href="../css/resident.css"> 
+   <link rel="stylesheet" href="../css/operator.css">
+        
+   
+</head>
+<body data-role="operator">
+    <aside id="sidebar-container"></aside>
+
+    <div class="page-content">
+        <header class="header">
+            <h3>Reports management</h3>
+            <button class="orange-btn" type="button">+ Create report</button>
+        </header>
+
+        <main class="main">
+            <div class="card">
+                <div class="top-row">
+                    <div class="tabs">
+                        <button class="tab active" type="button">All</button>
+                        <button class="tab" type="button">New</button>
+                        <button class="tab" type="button">Grouped</button>
+                        <button class="tab" type="button">Assigned</button>
+                        <button class="tab" type="button">Resolved</button>
+                    </div>
+
+                    <input class="search-input" type="text" placeholder="Search reports">
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Report ID</th>
+                            <th>Type</th>
+                            <th>Location</th>
+                            <th>Resident</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                            <th>Incident</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>RPT-1046</td>
+                            <td>Power outage</td>
+                            <td>Yeka, Woreda 09</td>
+                            <td>Hanna T.</td>
+                            <td>21:10</td>
+                            <td><span class="badge blue">New</span></td>
+                            <td>INC-003</td>
+                            <td><a href="incident-details.html" class="view-btn">View</a></td>
+                        </tr>
+                        <tr>
+                            <td>RPT-1043</td>
+                            <td>Power outage</td>
+                            <td>Yeka, Woreda 09</td>
+                            <td>Selam A.</td>
+                            <td>21:14</td>
+                            <td><span class="badge amber">Grouped</span></td>
+                            <td>INC-003</td>
+                            <td><a href="incident-details.html" class="view-btn">View</a></td>
+                        </tr>
+                        <tr>
+                            <td>RPT-1039</td>
+                            <td>Voltage problem</td>
+                            <td>Kirkos</td>
+                            <td>Abebe G.</td>
+                            <td>21:22</td>
+                            <td><span class="badge green">Resolved</span></td>
+                            <td>INC-002</td>
+                            <td><a href="incident-details.html" class="view-btn">View</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="pages">
+                    <button class="page-btn" type="button">Previous</button>
+                    <button class="page-btn" type="button">1</button>
+                    <button class="page-btn" type="button">2</button>
+                    <button class="page-btn" type="button">Next</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/components.js"></script>
+</body>
+</html>

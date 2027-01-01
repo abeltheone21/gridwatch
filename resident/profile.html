@@ -4,64 +4,173 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Profile</title>
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { background-color: #f3f4f6; font-family: Arial, Helvetica, sans-serif; color: #111827; }
-        .header { padding: 20px 30px; background-color: #ffffff; border-bottom: 1px solid #e5e7eb; }
-        .main { max-width: 600px; margin: 30px auto; padding: 0 20px; }
-        .profile-card {
-            background-color: #ffffff;
-            padding: 25px;
-            border-radius: 10px;
-            border: 1px solid #e5e7eb;
-        }
-        .profile-card h1 { font-size: 18px; margin-bottom: 18px; }
-        form { display: flex; flex-direction: column; }
-        label { font-size: 14px; font-weight: bold; margin-bottom: 6px; }
-        input {
-            padding: 10px;
-            border: 1px solid #d1d5db;
-            border-radius: 6px;
-            margin-bottom: 16px;
-            font-size: 14px;
-        }
-        .save-btn {
-            background-color: #f59e0b;
-            color: #111827;
-            font-weight: bold;
-            border: none;
-            padding: 10px 18px;
-            border-radius: 6px;
-            cursor: pointer;
-            width: fit-content;
-        }
-    </style>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/resident.css"> 
+    
 </head>
 <body>
-    <div></div>
-    <header class="header">
-        <nav><h3>Profile</h3></nav>
-    </header>
+    <aside id="sidebar-container"></aside>
 
-    <main class="main">
-        <div class="profile-card">
-            <h1>Account details</h1>
-            <form action="/update-profile" method="post">
-                <label for="fullname">Full name</label>
-                <input type="text" id="fullname" value="Abebe Kebede">
+    <div class="page-content">
 
-                <label for="email">Email</label>
-                <input type="email" id="email" value="abebe@example.com">
+        <header class="header">
+            <nav><h3>Profile</h3></nav>
+        </header>
 
-                <label for="phone">Phone number</label>
-                <input type="tel" id="phone" value="+251 900 000 000">
+        <main class="main">
 
-                <label for="address">Default neighborhood / landmark</label>
-                <input type="text" id="address" value="Lideta, Addis Ababa">
+            <section class="profile-hero">
+                <div class="cover"></div>
+                <div class="hero-body">
 
-                <button type="submit" class="save-btn">Save changes</button>
-            </form>
-        </div>
-    </main>
+                    <div class="avatar-wrap">
+                        <div class="avatar" id="avatar">AK</div>
+                        <label for="avatarUpload" class="avatar-cam" title="Change photo">
+                            <img src="../assets/photo-camera.png" alt="Change photo">
+                        </label>
+                        <input type="file" id="avatarUpload" accept="image/*" hidden>
+                    </div>
+
+                    <div class="identity">
+                        <h1 id="heroName">Abebe Kebede</h1>
+                        <span class="role-badge">Resident</span>
+                        <p class="meta" id="heroEmail">abebe@example.com</p>
+                        <p class="meta">+251 900 000 000</p>
+                        <p class="meta">Lideta, Addis Ababa</p>
+                    </div>
+
+                </div>
+            </section>
+
+            <section class="profile-card">
+
+                <div class="card-head">
+                    <div>
+                        <h2>Account details</h2>
+                        <p class="section-sub">You can edit your name, email and profile name.</p>
+                    </div>
+                    <button type="button" class="edit-link" id="editBtn">Edit</button>
+                </div>
+
+                <form id="profileForm">
+                    <div class="form-grid">
+
+                        <div class="field">
+                            <label for="fullname">Full name</label>
+                            <input type="text" id="fullname" name="fullname"
+                                   value="Abebe Kebede" readonly required>
+                        </div>
+
+                        <div class="field">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email"
+                                   value="abebe@example.com" readonly required>
+                        </div>
+
+                        <div class="field">
+                            <label for="username">Profile name</label>
+                            <input type="text" id="username" name="username"
+                                   value="abebe_k" readonly required>
+                        </div>
+
+                    </div>
+
+                    <div class="actions" id="actions" hidden>
+                        <button type="submit" class="save-btn">Save changes</button>
+                        <button type="button" class="cancel-btn" id="cancelBtn">Cancel</button>
+                    </div>
+                </form>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script>
+        const editBtn   = document.getElementById('editBtn');
+        const cancelBtn = document.getElementById('cancelBtn');
+        const actions   = document.getElementById('actions');
+        const form      = document.getElementById('profileForm');
+
+        const fullname  = document.getElementById('fullname');
+        const email     = document.getElementById('email');
+        const username  = document.getElementById('username');
+
+        const heroName  = document.getElementById('heroName');
+        const heroEmail = document.getElementById('heroEmail');
+        const avatar    = document.getElementById('avatar');
+
+        let oldName  = fullname.value;
+        let oldEmail = email.value;
+        let oldUser  = username.value;
+
+        editBtn.addEventListener('click', () => {
+            oldName  = fullname.value;
+            oldEmail = email.value;
+            oldUser  = username.value;
+
+            fullname.removeAttribute('readonly');
+            email.removeAttribute('readonly');
+            username.removeAttribute('readonly');
+
+            editBtn.hidden = true;
+            actions.hidden = false;
+            fullname.focus();
+        });
+
+        cancelBtn.addEventListener('click', () => {
+            fullname.value = oldName;
+            email.value    = oldEmail;
+            username.value = oldUser;
+
+            fullname.setAttribute('readonly', '');
+            email.setAttribute('readonly', '');
+            username.setAttribute('readonly', '');
+
+            editBtn.hidden = false;
+            actions.hidden = true;
+        });
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            heroName.textContent  = fullname.value;
+            heroEmail.textContent = email.value;
+
+            const parts = fullname.value.trim().split(' ');
+            let letters = '';
+            if (parts.length === 1) {
+                letters = parts[0].slice(0, 2).toUpperCase();
+            } else {
+                letters = (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+            }
+            avatar.textContent = letters;
+
+            fullname.setAttribute('readonly', '');
+            email.setAttribute('readonly', '');
+            username.setAttribute('readonly', '');
+
+            editBtn.hidden = false;
+            actions.hidden = true;
+        });
+
+        const avatarUpload = document.getElementById('avatarUpload');
+
+        avatarUpload.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = () => {
+                avatar.style.backgroundImage = 'url(' + reader.result + ')';
+                avatar.classList.add('has-image');
+            };
+            reader.readAsDataURL(file);
+        });
+    </script>
+
+    <script src="../js/components.js"></script>
 </body>
 </html>

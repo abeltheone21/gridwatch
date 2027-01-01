@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Map view</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/resident.css"> 
+    <link rel="stylesheet" href="../css/operator.css">
+
+   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+</head>
+<body data-role="operator">
+    <aside id="sidebar-container"></aside>
+
+    <div class="page-content">
+        <header class="header">
+            <h3>Map view</h3>
+        </header>
+
+        <main class="main">
+            <div class="card">
+                <div id="map" >
+                
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/components.js"></script>
+    <script>
+    const map = L.map('map').setView([9.0192, 38.7525], 13);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap'
+    }).addTo(map);
+</script>
+
+<script src="../js/components.js"></script>
+</body>
+</html>

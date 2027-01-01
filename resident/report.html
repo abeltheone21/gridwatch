@@ -4,190 +4,56 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Report an outage</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            background-color: #f3f4f6;
-            font-family: Arial, Helvetica, sans-serif;
-            color: #111827;
-        }
-
-        .header {
-            padding: 20px 30px;
-            background-color: #ffffff;
-            color: #111827;
-            border-bottom: 1px solid #e5e7eb;
-        }
-
-        .main {
-            display: flex;
-            gap: 24px;
-            max-width: 1100px;
-            margin: 30px auto;
-            padding: 0 20px;
-        }
-
-        .form-card {
-            background-color: #ffffff;
-            flex: 1.3;
-            padding: 25px;
-            border-radius: 10px;
-            border: 1px solid #e5e7eb;
-        }
-
-        .form-card h1 {
-            font-size: 18px;
-            margin-bottom: 18px;
-        }
-
-        form {
-            display: flex;
-            flex-direction: column;
-        }
-
-        label {
-            font-size: 14px;
-            font-weight: bold;
-            margin-bottom: 6px;
-        }
-
-        input, textarea {
-            padding: 10px;
-            border: 1px solid #d1d5db;
-            border-radius: 6px;
-            margin-bottom: 16px;
-            font-family: Arial, Helvetica, sans-serif;
-            font-size: 14px;
-        }
-
-        .location-row {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 16px;
-        }
-
-        .location-row input {
-            flex: 1;
-            margin-bottom: 0;
-        }
-
-        .desc-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 6px;
-        }
-
-        .desc-row label {
-            margin-bottom: 0;
-        }
-
-        .btn-group {
-            display: flex;
-            gap: 10px;
-            margin-top: 8px;
-        }
-
-        .submit-btn {
-            background-color: #f59e0b;
-            color: #111827;
-            font-weight: bold;
-            border: none;
-            padding: 10px 18px;
-            border-radius: 6px;
-            cursor: pointer;
-        }
-
-        .white-btn {
-            background-color: #ffffff;
-            color: #374151;
-            border: 1px solid #d1d5db;
-            padding: 8px 14px;
-            border-radius: 6px;
-            cursor: pointer;
-        }
-
-        .map-card {
-            background-color: #ffffff;
-            flex: 0.9;
-            padding: 25px;
-            border-radius: 10px;
-            border: 1px solid #e5e7eb;
-        }
-
-        .map-box {
-            position: relative;
-            height: 280px;
-            background-color: #e5e7eb;
-            border: 1px solid #9ca3af;
-            border-radius: 8px;
-            background-image:
-                linear-gradient(to right, #cbd5e1 1px, transparent 1px),
-                linear-gradient(to bottom, #cbd5e1 1px, transparent 1px);
-            background-size: 20px 20px;
-            margin-bottom: 12px;
-        }
-
-        .red-dot {
-            position: absolute;
-            top: 30%;
-            left: 45%;
-            width: 16px;
-            height: 16px;
-            background-color: #ef4444;
-            border: 2px solid #ffffff;
-            border-radius: 50%;
-        }
-
-        .map-card p {
-            font-size: 12px;
-            color: #6b7280;
-        }
-    </style>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/resident.css"> 
+    
 </head>
 <body>
-    <div></div>
-    <header class="header">
-        <nav><h3>Report an outage</h3></nav>
-    </header>
+    <aside id="sidebar-container"></aside>
 
-    <main class="main">
-        <div class="form-card">
-            <h1>Report an outage</h1>
-            <form action="/submit" method="post">
-                <label for="problem">Problem type</label>
-                <input type="text" placeholder="Power outage" id="problem">
+    <div class="page-content">
 
-                <label for="location">Location</label>
-                <div class="location-row">
-                    <input type="text" id="location" placeholder="Street or landmark">
-                    <button type="button" class="white-btn">Use my location</button>
-                </div>
+        <header class="header">
+            <nav><h3>Report an outage</h3></nav>
+        </header>
 
-                <div class="desc-row">
-                    <label for="description">Description</label>
-                    <button type="button" class="white-btn">add image</button>
-                </div>
-                <textarea id="description" placeholder="What happened? When did it start?" rows="8" cols="40"></textarea>
+        <main class="main">
+            <div class="form-card">
+                <h1>Report an outage</h1>
+                <form action="/submit" method="post">
+                    <label for="problem">Problem type</label>
+                    <input type="text" placeholder="Power outage" id="problem">
 
-                <div class="btn-group">
-                    <button type="submit" class="submit-btn">Submit report</button>
-                    <button type="reset" class="white-btn">Cancel</button>
-                </div>
-            </form>
-        </div>
+                    <label for="location">Location</label>
+                    <div class="location-row">
+                        <input type="text" id="location" placeholder="Street or landmark">
+                        <button type="button" class="white-btn">Use my location</button>
+                    </div>
 
-        <div class="map-card">
-            <div class="map-box">
-                <div class="red-dot"></div>
+                    <div class="desc-row">
+                        <label for="description">Description</label>
+                        <button type="button" class="white-btn">add image</button>
+                    </div>
+                    <textarea id="description" placeholder="What happened? When did it start?" rows="8" cols="40"></textarea>
+
+                    <div class="btn-group">
+                        <button type="submit" class="submit-btn">Submit report</button>
+                        <button type="reset" class="white-btn">Cancel</button>
+                    </div>
+                </form>
             </div>
-            <p>Tap the map to drop a pin. Reports close to each other are grouped into one incident by operators.</p>
-        </div>
-    </main>
+
+            <div class="map-card">
+                <div class="map-box">
+                    <div class="red-dot"></div>
+                </div>
+                <p>Tap the map to drop a pin. Reports close to each other are grouped into one incident by operators.</p>
+            </div>
+        </main>
+
+    </div>
+
+    <script src="../js/components.js"></script>
 </body>
 </html>

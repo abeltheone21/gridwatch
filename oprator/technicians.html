@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technicians</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/operator.css">
+        
+   
+</head>
+<body data-role="operator">
+    <aside id="sidebar-container"></aside>
+
+    <div class="page-content">
+        <header class="header">
+            <h3>Technicians</h3>
+            <button class="orange-btn" id="showFormBtn" type="button">+ Add new technician</button>
+        </header>
+
+        <main class="main">
+
+            <div class="card" id="addFormCard" hidden>
+                <h2>Add new technician</h2>
+
+                <form id="addTechForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="techName">Full name</label>
+                            <input type="text" id="techName" placeholder="e.g. Abel T." required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="techPhone">Phone number</label>
+                            <input type="tel" id="techPhone" placeholder="+251 9..." required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="techExpertise">Expertise</label>
+                            <select id="techExpertise" required>
+                                <option value="">Select expertise</option>
+                                <option value="Line repair">Line repair</option>
+                                <option value="Transformer repair">Transformer repair</option>
+                                <option value="Meter / Voltage">Meter / Voltage</option>
+                                <option value="General maintenance">General maintenance</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="submit" class="orange-btn">Save technician</button>
+                        <button type="button" class="white-btn" id="cancelBtn">Cancel</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Phone</th>
+                            <th>Expertise</th>
+                            <th>Status</th>
+                            <th>Current assignment</th>
+                        </tr>
+                    </thead>
+                    <tbody id="techTableBody">
+                        <tr>
+                            <td>Yonas K.</td>
+                            <td>+251 911 111 111</td>
+                            <td>Line repair</td>
+                            <td><span class="badge green">Available</span></td>
+                            <td>None</td>
+                        </tr>
+                        <tr>
+                            <td>Dawit M.</td>
+                            <td>+251 922 222 222</td>
+                            <td>Transformer repair</td>
+                            <td><span class="badge green">Available</span></td>
+                            <td>None</td>
+                        </tr>
+                        <tr>
+                            <td>Sara B.</td>
+                            <td>+251 933 333 333</td>
+                            <td>Meter / Voltage</td>
+                            <td><span class="badge amber">Busy</span></td>
+                            <td>INC-002</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        const showFormBtn = document.getElementById("showFormBtn");
+        const addFormCard = document.getElementById("addFormCard");
+        const cancelBtn = document.getElementById("cancelBtn");
+        const addTechForm = document.getElementById("addTechForm");
+        const techTableBody = document.getElementById("techTableBody");
+
+        showFormBtn.addEventListener("click", () => {
+            addFormCard.hidden = false;
+            document.getElementById("techName").focus();
+        });
+
+        cancelBtn.addEventListener("click", () => {
+            addTechForm.reset();
+            addFormCard.hidden = true;
+        });
+
+        addTechForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById("techName").value;
+            const phone = document.getElementById("techPhone").value;
+            const expertise = document.getElementById("techExpertise").value;
+
+            const newRow = `
+                <tr>
+                    <td>${name}</td>
+                    <td>${phone}</td>
+                    <td>${expertise}</td>
+                    <td><span class="badge green">Available</span></td>
+                    <td>None</td>
+                </tr>
+            `;
+
+            techTableBody.innerHTML += newRow;
+
+            addTechForm.reset();
+            addFormCard.hidden = true;
+        });
+    </script>
+
+    <script src="../js/components.js"></script>
+</body>
+</html>

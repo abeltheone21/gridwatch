@@ -1,0 +1,453 @@
+/* ---------- PAGE WIDTHS & LAYOUT ---------- */
+.main:has(.stats-row) {
+    max-width: 1100px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.main:has(.profile-hero) {
+    max-width: 650px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.main:has(.update-layout) {
+    max-width: 1000px;
+}
+
+.main:has(.box) {
+    max-width: 800px;
+}
+
+/* ---------- SHARED TECHNICIAN COMPONENTS ---------- */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card {
+    background-color: var(--bgcolor-cards);
+    padding: 22px;
+    border-radius: 10px;
+    border: 1px solid var(--bordercolor);
+}
+
+.card h2 {
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+
+.card-sub {
+    font-size: 13px;
+    color: var(--textsecondary);
+    margin-bottom: 16px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    margin-right: 4px;
+}
+
+.red {
+    background-color: #fee2e2;
+    color: var(--statactiveoutage);
+}
+
+.amber {
+    background-color: #fef3c7;
+    color: var(--statcolorinprogress);
+}
+
+.orange {
+    background-color: #ffedd5;
+    color: #c2410c;
+}
+
+.green {
+    background-color: #dcfce7;
+    color: var(--statresolved);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+th {
+    text-align: left;
+    padding: 10px 8px;
+    font-size: 11px;
+    color: var(--textsecondary);
+    border-bottom: 1px solid var(--bordercolor);
+}
+
+td {
+    padding: 12px 8px;
+    border-bottom: 1px solid var(--background-color);
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+/* ---------- TECHNICIAN DASHBOARD ---------- */
+.status-btn {
+    border: none;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.status-available {
+    background-color: #dcfce7;
+    color: var(--statresolved);
+}
+
+.status-busy {
+    background-color: #fef3c7;
+    color: var(--statcolorinprogress);
+}
+
+.stats-row {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.stat-card {
+    background-color: var(--bgcolor-cards);
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid var(--bordercolor);
+    flex: 1;
+    min-width: 160px;
+}
+
+.stat-card p {
+    font-size: 13px;
+    color: var(--textsecondary);
+    margin-bottom: 8px;
+}
+
+.stat-card h2 {
+    font-size: 26px;
+    margin-bottom: 4px;
+}
+
+.stat-card small {
+    font-size: 12px;
+    color: var(--textsecondary);
+}
+
+.grid-row {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.grid-row .card {
+    flex: 1;
+}
+
+.job-card {
+    border: 1px solid var(--bordercolor);
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.job-card:last-child {
+    margin-bottom: 0;
+}
+
+.job-info h4 {
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.job-info p {
+    font-size: 12px;
+    color: var(--textsecondary);
+    margin-bottom: 6px;
+}
+
+.update-btn {
+    background-color: var(--btnscolor);
+    color: var(--textmain);
+    font-weight: bold;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.update-btn:hover {
+    background-color: #d97706;
+}
+
+.chart-box {
+    height: 220px;
+    width: 100%;
+}
+
+/* ---------- TECHNICIAN NOTIFICATIONS ---------- */
+.box {
+    background-color: var(--bgcolor-cards);
+    border-radius: 10px;
+    border: 1px solid var(--bordercolor);
+    overflow: hidden;
+}
+
+.note-item {
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--bordercolor);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.note-item:last-child {
+    border-bottom: none;
+}
+
+.note-item p {
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.note-item span {
+    font-size: 12px;
+    color: var(--textsecondary);
+}
+
+/* ---------- TECHNICIAN PROFILE ---------- */
+.profile-hero {
+    background-color: var(--bgcolor-cards);
+    padding: 24px;
+    border-radius: 10px;
+    border: 1px solid var(--bordercolor);
+    text-align: center;
+}
+
+.profile-hero .cover {
+    height: 120px;
+    background-color: #0B132B;
+    border-radius: 8px;
+    margin-bottom: 16px;
+}
+
+.profile-hero h1 {
+    font-size: 22px;
+    margin-bottom: 6px;
+}
+
+.profile-hero p {
+    font-size: 14px;
+    color: var(--textsecondary);
+    margin-bottom: 4px;
+}
+
+.profile-card {
+    background-color: var(--bgcolor-cards);
+    padding: 24px;
+    border-radius: 10px;
+    border: 1px solid var(--bordercolor);
+}
+
+.profile-card h2 {
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.profile-card > button {
+    background-color: #fef3c7;
+    color: var(--statcolorinprogress);
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 16px;
+}
+
+.profile-card form {
+    display: flex;
+    flex-direction: column;
+}
+
+.profile-card label {
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.profile-card input {
+    padding: 10px;
+    border: 1px solid var(--bordercolor);
+    border-radius: 6px;
+    margin-bottom: 14px;
+    font-size: 14px;
+}
+
+.profile-card button[type="submit"] {
+    background-color: var(--btnscolor);
+    color: var(--textmain);
+    font-weight: bold;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    width: fit-content;
+}
+
+/* ---------- REPORT UPDATE ---------- */
+.update-layout {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.form-card {
+    background-color: var(--bgcolor-cards);
+    padding: 24px;
+    border-radius: 10px;
+    border: 1px solid var(--bordercolor);
+    flex: 1.5;
+}
+
+.progress-card {
+    background-color: var(--bgcolor-cards);
+    padding: 24px;
+    border-radius: 10px;
+    border: 1px solid var(--bordercolor);
+    flex: 1;
+}
+
+.breadcrumb {
+    font-size: 12px;
+    color: var(--textsecondary);
+    margin-bottom: 6px;
+}
+
+.form-card h1 {
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group textarea {
+    padding: 10px;
+    border: 1px solid var(--bordercolor);
+    border-radius: 6px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+}
+
+.location-row {
+    display: flex;
+    gap: 10px;
+}
+
+.location-row input {
+    flex: 1;
+}
+
+.location-row button {
+    background-color: var(--bgcolor-cards);
+    border: 1px solid var(--bordercolor);
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.button-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.button-row button[type="submit"] {
+    background-color: var(--btnscolor);
+    color: var(--textmain);
+    font-weight: bold;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.button-row button[type="button"] {
+    background-color: var(--bgcolor-cards);
+    border: 1px solid var(--bordercolor);
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.progress-card h2 {
+    font-size: 16px;
+    margin-bottom: 14px;
+}
+
+.progress-list {
+    list-style: none;
+}
+
+.progress-list li {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--background-color);
+    font-size: 13px;
+    color: var(--textsecondary);
+}
+
+.progress-list li:last-child {
+    border-bottom: none;
+}
+
+.progress-list strong {
+    display: block;
+    color: var(--textmain);
+    font-size: 14px;
+    margin-bottom: 2px;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 800px) {
+    .grid-row {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 750px) {
+    .update-layout {
+        flex-direction: column;
+    }
+}

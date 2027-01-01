@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technician Dashboard</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/technician.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+</head>
+<body data-role="technician">
+    <aside id="sidebar-container"></aside>
+
+    <div class="page-content">
+        <header class="header">
+            <h3>Dashboard</h3>
+            <button type="button" class="status-btn status-available" id="statusBtn">Available</button>
+        </header>
+
+        <main class="main">
+
+            <div class="stats-row">
+                <div class="stat-card">
+                    <p>Active assignments</p>
+                    <h2>3</h2>
+                    <small>Assigned to you</small>
+                </div>
+
+                <div class="stat-card">
+                    <p>In progress</p>
+                    <h2>1</h2>
+                    <small>Currently working on</small>
+                </div>
+
+                <div class="stat-card">
+                    <p>Resolved this week</p>
+                    <h2>8</h2>
+                    <small>Completed repairs</small>
+                </div>
+
+                <div class="stat-card">
+                    <p>High priority</p>
+                    <h2>1</h2>
+                    <small>Needs urgent action</small>
+                </div>
+            </div>
+
+            <div class="grid-row">
+
+                <div class="card">
+                    <h2>My active assignments</h2>
+                    <p class="card-sub">Incidents waiting for your update</p>
+
+                    <div class="job-card">
+                        <div class="job-info">
+                            <h4>INC-002 &mdash; Kirkos</h4>
+                            <p>Problem: Damaged line</p>
+                            <span class="badge orange">In progress</span>
+                            <span class="badge amber">Medium</span>
+                        </div>
+                        <a href="repair-update.html?id=INC-002" class="update-btn">Update</a>
+                    </div>
+
+                    <div class="job-card">
+                        <div class="job-info">
+                            <h4>INC-003 &mdash; Yeka</h4>
+                            <p>Problem: Transformer fault</p>
+                            <span class="badge amber">Assigned</span>
+                            <span class="badge red">High</span>
+                        </div>
+                        <a href="repair-update.html?id=INC-003" class="update-btn">Update</a>
+                    </div>
+
+                    <div class="job-card">
+                        <div class="job-info">
+                            <h4>INC-005 &mdash; Bole</h4>
+                            <p>Problem: Voltage problem</p>
+                            <span class="badge amber">Assigned</span>
+                            <span class="badge green">Low</span>
+                        </div>
+                        <a href="repair-update.html?id=INC-005" class="update-btn">Update</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>Repairs completed</h2>
+                    <p class="card-sub">Your completed jobs this week</p>
+
+                    <div class="chart-box">
+                        <canvas id="techChart"></canvas>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="card">
+                <h2>Recent resolved incidents</h2>
+                <p class="card-sub">Your latest completed repairs</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Incident</th>
+                            <th>Area</th>
+                            <th>Problem</th>
+                            <th>Resolved</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>INC-009</td>
+                            <td>Arada</td>
+                            <td>Pole down</td>
+                            <td>Today, 11:20 AM</td>
+                            <td><span class="badge green">Resolved</span></td>
+                        </tr>
+                        <tr>
+                            <td>INC-008</td>
+                            <td>Lideta</td>
+                            <td>Transformer spark</td>
+                            <td>Yesterday, 4:45 PM</td>
+                            <td><span class="badge green">Resolved</span></td>
+                        </tr>
+                        <tr>
+                            <td>INC-006</td>
+                            <td>Kirkos</td>
+                            <td>Damaged line</td>
+                            <td>Yesterday, 1:10 PM</td>
+                            <td><span class="badge green">Resolved</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        const statusBtn = document.getElementById("statusBtn");
+
+        statusBtn.addEventListener("click", () => {
+            if (statusBtn.textContent === "Available") {
+                statusBtn.textContent = "Busy";
+                statusBtn.className = "status-btn status-busy";
+            } else {
+                statusBtn.textContent = "Available";
+                statusBtn.className = "status-btn status-available";
+            }
+        });
+
+        const ctx = document.getElementById("techChart");
+
+        new Chart(ctx, {
+            type: "bar",
+            data: {
+                labels: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+                datasets: [
+                    {
+                        label: "Repairs completed",
+                        data: [1, 2, 1, 0, 2, 1, 1],
+                        backgroundColor: "#f59e0b",
+                        borderRadius: 6
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 4
+                    }
+                }
+            }
+        });
+    </script>
+
+    <script src="../js/components.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Incidents</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/resident.css"> 
+    
+    
+</head>
+<body data-role="operator">
+    <aside id="sidebar-container"></aside>
+
+    <div class="page-content">
+        <header class="header">
+            <h3>Incidents</h3>
+            <button class="orange-btn" type="button">+ New incident</button>
+        </header>
+
+        <main class="main">
+            <div class="card">
+                <div class="top-row">
+                    <div class="tabs">
+                        <button class="tab active" type="button">All</button>
+                        <button class="tab" type="button">New</button>
+                        <button class="tab" type="button">Assigned</button>
+                        <button class="tab" type="button">In progress</button>
+                        <button class="tab" type="button">Resolved</button>
+                    </div>
+
+                    <input class="search-input" type="text" placeholder="Search incidents">
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Location</th>
+                            <th>Area</th>
+                            <th>Reports</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                            <th>Technician</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>INC-003</td>
+                            <td>Woreda 09</td>
+                            <td>Yeka</td>
+                            <td>6</td>
+                            <td><span class="badge red">High</span></td>
+                            <td><span class="badge blue">New</span></td>
+                            <td>Unassigned</td>
+                            <td><a href="incident-details.html" class="view-btn">View</a></td>
+                        </tr>
+                        <tr>
+                            <td>INC-002</td>
+                            <td>Kirkos</td>
+                            <td>Kirkos</td>
+                            <td>4</td>
+                            <td><span class="badge amber">Medium</span></td>
+                            <td><span class="badge amber">In progress</span></td>
+                            <td>Yonas K.</td>
+                            <td><a href="incident-details.html" class="view-btn">View</a></td>
+                        </tr>
+                        <tr>
+                            <td>INC-001</td>
+                            <td>Bole</td>
+                            <td>Bole</td>
+                            <td>2</td>
+                            <td><span class="badge green">Low</span></td>
+                            <td><span class="badge green">Resolved</span></td>
+                            <td>Sara B.</td>
+                            <td><a href="incident-details.html" class="view-btn">View</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="pages">
+                    <button class="page-btn" type="button">Previous</button>
+                    <button class="page-btn" type="button">1</button>
+                    <button class="page-btn" type="button">2</button>
+                    <button class="page-btn" type="button">Next</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/components.js"></script>
+</body>
+</html>

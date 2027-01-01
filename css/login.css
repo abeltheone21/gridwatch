@@ -1,0 +1,151 @@
+
+          * {
+            box-sizing: border-box;
+        }
+        .userinputform[hidden]{display:none;}
+
+        body {
+            display: flex;
+            background-color: #1E1E1E;
+            height: 100vh;
+            padding: 16px;
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .leftsidebar {
+           background-image:
+            linear-gradient(to right, rgba(11, 17, 32, 0.92) 10%, rgba(11, 17, 32, 0.45) 100%),
+            url("/assets/imgof technician.webp"); 
+            background-position:center 50%;
+            
+            height: 100%;
+            width: 50%;
+            color: aliceblue;
+            padding: 38px;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .leftsidebar h1 {
+            font-size: 30px;
+            max-width: 450px;
+        }
+
+        .leftsidebar p {
+            font-size: 14px;
+            font-weight: bold;
+            max-width: 450px;
+        }
+
+        .rightsidebar {
+            background-color: #FFFFFF;
+            height: 100%;
+            width: 50%;
+            padding: 16px;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .userinputform {
+            background-color: white;
+            display: flex;
+            flex-direction: column;
+            width: 65%;
+            max-width: 340px;
+            padding: 16px;
+        }
+
+        .userinputform h3 {
+            font-size: 24px;
+            margin-bottom: 0;
+        }
+
+        .userinputform p {
+            font-size: 12px;
+            color: gray;
+            margin-top: 2px;
+            margin-bottom: 25px;
+        }
+
+        .userinputform label {
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .userinputform input {
+            background-color: #E5E5E5;
+            border: none;
+            border-radius: 6px;
+            padding: 10px;
+            margin-bottom: 12px;
+            outline: none;
+        }
+
+        .userinputform input:focus {
+            outline: 2px solid orange;
+        }
+
+        .userinputform button {
+            background-color: #F59E0B;
+            border: none;
+            border-radius: 7px;
+            padding: 12px;
+            margin-top: 10px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .userinputform button:hover {
+            background-color: #D97706;
+        }
+
+        .register {
+            text-align: center;
+            font-size: 12px;
+            margin-top: 20px;
+        }
+
+        .register a {
+            color: black;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: orange;
+            font-weight: bold;
+        }
+
+        .logo {
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        
+
+        @media (max-width: 700px) {
+            body {
+                padding: 0;
+            }
+
+            .leftsidebar {
+                display: none;
+            }
+
+            .rightsidebar {
+                width: 100%;
+            }
+
+            .userinputform {
+                width: 90%;
+            }
+        }
+      
+
+    

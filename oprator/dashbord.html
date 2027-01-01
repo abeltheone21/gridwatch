@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operator Dashboard</title>
+   <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/resident.css">
+    <link rel="stylesheet" href="../css/operator.css">
+</head>
+<body data-role="operator">
+    <aside id="sidebar-container"></aside>
+
+    <div class="page-content">
+        <header class="header">
+            <h3>Dashboard</h3>
+        </header>
+
+        <main class="main">
+
+            <div class="stats-row">
+                <div class="stat-card">
+                    <p>Total incidents</p>
+                    <h2>12</h2>
+                    <small>All reported outages</small>
+                </div>
+
+                <div class="stat-card">
+                    <p>Being addressed</p>
+                    <h2>5</h2>
+                    <small>Assigned or in progress</small>
+                </div>
+
+                <div class="stat-card">
+                    <p>Resolved</p>
+                    <h2>5</h2>
+                    <small>Repair completed</small>
+                </div>
+
+                <div class="stat-card">
+                    <p>Unassigned / New</p>
+                    <h2>2</h2>
+                    <small>Waiting for technician</small>
+                </div>
+            </div>
+
+            <div class="grid-row">
+
+                <div class="card">
+                    <h2>Places with most outages</h2>
+                    <p class="card-sub">Grouped incidents by area</p>
+
+                    <div id="areaBars"></div>
+                </div>
+
+                <div class="card">
+                    <h2>Problems being addressed</h2>
+                    <p class="card-sub">Percentage of all incidents currently handled or resolved</p>
+
+                    <div class="big-percent" id="addressedPercent">83%</div>
+
+                    <div class="progress-track">
+                        <div class="progress-fill" id="addressedBar"></div>
+                    </div>
+
+                    <div class="legend">
+                        <div class="legend-item">
+                            <div class="legend-left">
+                                <span class="dot blue"></span>
+                                <span>New / Unassigned</span>
+                            </div>
+                            <strong>2 (17%)</strong>
+                        </div>
+
+                        <div class="legend-item">
+                            <div class="legend-left">
+                                <span class="dot amber"></span>
+                                <span>Assigned / In progress</span>
+                            </div>
+                            <strong>5 (42%)</strong>
+                        </div>
+
+                        <div class="legend-item">
+                            <div class="legend-left">
+                                <span class="dot green"></span>
+                                <span>Resolved</span>
+                            </div>
+                            <strong>5 (42%)</strong>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="card">
+                <h2>Recent incidents</h2>
+                <p class="card-sub">Latest grouped incidents requiring attention</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Incident</th>
+                            <th>Area</th>
+                            <th>Reports</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                            <th>Technician</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>INC-003</td>
+                            <td>Yeka, Woreda 09</td>
+                            <td>6</td>
+                            <td><span class="badge badge-red">High</span></td>
+                            <td><span class="badge badge-blue">New</span></td>
+                            <td>Unassigned</td>
+                            <td><a href="incident-details.html" class="view-btn">View</a></td>
+                        </tr>
+                        <tr>
+                            <td>INC-002</td>
+                            <td>Kirkos</td>
+                            <td>4</td>
+                            <td><span class="badge badge-amber">Medium</span></td>
+                            <td><span class="badge badge-amber">In progress</span></td>
+                            <td>Yonas K.</td>
+                            <td><a href="incident-details.html" class="view-btn">View</a></td>
+                        </tr>
+                        <tr>
+                            <td>INC-001</td>
+                            <td>Bole</td>
+                            <td>2</td>
+                            <td><span class="badge badge-green">Low</span></td>
+                            <td><span class="badge badge-green">Resolved</span></td>
+                            <td>Sara B.</td>
+                            <td><a href="incident-details.html" class="view-btn">View</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        const areas = [
+            { name: "Yeka", count: 6 },
+            { name: "Bole", count: 4 },
+            { name: "Kirkos", count: 3 },
+            { name: "Lideta", count: 2 },
+            { name: "Arada", count: 1 }
+        ];
+
+        const maxCount = 6;
+        const areaBars = document.getElementById("areaBars");
+
+        let html = "";
+        areas.forEach(area => {
+            const width = Math.round((area.count / maxCount) * 100);
+
+            html += `
+                <div class="area-item">
+                    <div class="area-top">
+                        <span>${area.name}</span>
+                        <span>${area.count} incidents</span>
+                    </div>
+                    <div class="bar-track">
+                        <div class="bar-fill" style="width: ${width}%"></div>
+                    </div>
+                </div>
+            `;
+        });
+        areaBars.innerHTML = html;
+
+        const totalIncidents = 12;
+        const addressedIncidents = 10;
+        const percent = Math.round((addressedIncidents / totalIncidents) * 100);
+
+        document.getElementById("addressedPercent").textContent = percent + "%";
+        document.getElementById("addressedBar").style.width = percent + "%";
+    </script>
+
+    <script src="../js/components.js"></script>
+</body>
+</html>

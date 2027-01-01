@@ -1,3 +1,4 @@
+/* ---------- NAVBAR ---------- */
 .navbar {
     height: 56px;
     display: flex;
@@ -8,6 +9,12 @@
     color: var(--navtext);
     border-bottom: 1px solid var(--navborder);
     font-family: Arial, Helvetica, sans-serif;
+}
+
+.navbar h3 {
+    color: inherit;
+    margin: 0;
+    font-size: 16px;
 }
 
 .navlink {
@@ -46,4 +53,230 @@
     background-color: var(--bgComponents);
     border-color: var(--btnborder);
     color: var(--navtext);
+}
+
+/* ---------- SIDEBAR ---------- */
+body:has(#sidebar-container) {
+    display: flex;
+    min-height: 100vh;
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--background-color);
+    color: var(--textmain);
+}
+
+#sidebar-container {
+    width: 220px;
+    flex-shrink: 0;
+    background-color: var(--bgComponents);
+}
+
+.sidebar-logo {
+    margin: 0;
+    padding: 20px 24px;
+    font-size: 17px;
+    color: #ffffff;
+}
+
+.sidebar-logo span {
+    color: var(--btnscolor);
+}
+
+.sidebar ul {
+    list-style: none;
+    margin: 40px 0 0;
+    padding: 0 0 0 14px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 10px 20px;
+    border-left: 3px solid transparent;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.sidebar a:hover {
+    background-color: var(--navborder);
+}
+
+.sidebar a.active {
+    border-left-color: var(--btnscolor);
+    background-color: var(--navborder);
+    color: var(--navtext);
+    font-weight: normal;
+}
+
+/* ---------- PAGE LAYOUT ---------- */
+.page-content {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.header {
+    padding: 20px 30px;
+    background-color: var(--bgcolor-cards);
+    border-bottom: 1px solid var(--bordercolor);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.main {
+    width: 100%;
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.card {
+    background-color: var(--bgcolor-cards);
+    border: 1px solid var(--bordercolor);
+    border-radius: 10px;
+    padding: 22px;
+}
+
+.card h2 {
+    font-size: 16px;
+    margin-bottom: 14px;
+    color: var(--textmain);
+}
+
+.card-sub {
+    font-size: 13px;
+    color: var(--textsecondary);
+    margin-bottom: 18px;
+}
+
+/* ---------- BADGES ---------- */
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.red,
+.badge-red {
+    background-color: #fee2e2;
+    color: var(--statactiveoutage);
+}
+
+.amber,
+.orange,
+.badge-amber,
+.badge-orange {
+    background-color: #fef3c7;
+    color: var(--statcolorinprogress);
+}
+
+.green,
+.badge-green {
+    background-color: #dcfce7;
+    color: var(--statresolved);
+}
+
+.blue,
+.badge-blue {
+    background-color: #dbeafe;
+    color: var(--statreported);
+}
+
+/* ---------- BUTTONS ---------- */
+.orange-btn,
+.submit-btn,
+.save-btn,
+.update-btn,
+.view-btn,
+.new-btn {
+    background-color: var(--btnscolor);
+    color: var(--textmain);
+    font-weight: bold;
+    border: none;
+    padding: 9px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.orange-btn:hover,
+.submit-btn:hover,
+.save-btn:hover,
+.update-btn:hover,
+.view-btn:hover,
+.new-btn:hover {
+    background-color: #d97706;
+}
+
+.white-btn,
+.cancel-btn {
+    background-color: var(--bgcolor-cards);
+    color: var(--textmain);
+    border: 1px solid var(--bordercolor);
+    padding: 9px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.white-btn:hover,
+.cancel-btn:hover {
+    background-color: var(--background-color);
+}
+
+/* ---------- TABLES ---------- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+th {
+    text-align: left;
+    padding: 10px 8px;
+    font-size: 11px;
+    color: var(--textsecondary);
+    border-bottom: 1px solid var(--bordercolor);
+}
+
+td {
+    padding: 12px 8px;
+    border-bottom: 1px solid var(--bordercolor);
+    color: var(--textmain);
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+/* ---------- FORMS ---------- */
+label {
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: var(--textmain);
+}
+
+input,
+select,
+textarea {
+    padding: 9px 10px;
+    border: 1px solid var(--bordercolor);
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 13px;
+    background-color: var(--bgcolor-cards);
+    color: var(--textmain);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid var(--btnscolor);
 }
